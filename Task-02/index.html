@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow — a personal productivity workspace for managing tasks, priorities, and deadlines.">
+  <meta name="theme-color" content="#7c3aed">
+  <title>TaskFlow — Productivity Manager</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#workspace" aria-label="TaskFlow home"><span class="brand-mark"><i></i><i></i><i></i></span><span>Task<span class="brand-accent">Flow.</span><small>Personal workspace</small></span></a>
+      <div class="sidebar-body">
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main menu">
+          <button class="nav-link active" data-view="all" type="button"><span class="nav-icon">▦</span> Overview <span class="nav-count" id="nav-total">0</span></button>
+          <button class="nav-link" data-view="today" type="button"><span class="nav-icon">◷</span> Today <span class="nav-count" id="nav-today">0</span></button>
+          <button class="nav-link" data-view="upcoming" type="button"><span class="nav-icon">↗</span> Upcoming <span class="nav-count" id="nav-upcoming">0</span></button>
+          <button class="nav-link" data-view="completed" type="button"><span class="nav-icon">✓</span> Completed <span class="nav-count" id="nav-completed">0</span></button>
+          <button class="nav-link" data-view="calendar" type="button"><span class="nav-icon">▤</span> Calendar</button>
+        </nav>
+        <div class="nav-label category-heading">CATEGORIES</div>
+        <nav class="category-nav" aria-label="Filter by category">
+          <button class="category-link" data-category="Work"><span class="category-dot work"></span> Work <span class="nav-count" data-category-count="Work">0</span></button>
+          <button class="category-link" data-category="Personal"><span class="category-dot personal"></span> Personal <span class="nav-count" data-category-count="Personal">0</span></button>
+          <button class="category-link" data-category="Study"><span class="category-dot study"></span> Study <span class="nav-count" data-category-count="Study">0</span></button>
+          <button class="category-link" data-category="Other"><span class="category-dot other"></span> Other <span class="nav-count" data-category-count="Other">0</span></button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-reminder"><span class="reminder-icon">◈</span><div><strong>Make time count.</strong><p>Small steps, steady progress.</p></div></div>
+        <button class="theme-toggle" id="theme-toggle" aria-pressed="false" type="button"><span id="theme-icon">☾</span><span id="theme-label">Dark mode</span><span class="switch"><i></i></span></button>
+        <div class="identity"><span class="avatar">TK</span><div><strong>Tahreem Khawaja</strong><small>Datheon · Task 02</small></div></div>
+      </div>
+    </aside>
+    <button class="mobile-overlay" id="mobile-overlay" aria-label="Close menu" hidden></button>
+    <main class="main" id="workspace">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobile-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button><div><p class="breadcrumb">Workspace <span>/</span> <span id="breadcrumb-current">Overview</span></p><h1 id="page-heading">My workspace</h1></div></div>
+        <div class="topbar-right"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label><button class="primary-button" id="add-task" type="button"><span aria-hidden="true">+</span><span>New task</span></button></div>
+      </header>
+      <div class="content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy"><div class="hero-date"><span class="date-dot"></span> <span id="today-label"></span></div><h2 id="hero-title">Make today<br>count<span>.</span></h2><p id="hero-message">Give your goals a clear plan, one task at a time.</p><button class="hero-action" id="hero-add" type="button">Plan your next task <span>+</span></button></div>
+          <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="hero-board"><div class="board-header"><span></span><span></span><span></span><i></i></div><div class="mini-row"><div class="mini-check done">✓</div><div class="mini-lines"><i></i><b></b></div><span class="mini-pill"></span></div><div class="mini-row"><div class="mini-check done">✓</div><div class="mini-lines"><i></i><b></b></div><span class="mini-pill mint"></span></div><div class="mini-row"><div class="mini-check"></div><div class="mini-lines"><i></i><b></b></div><span class="mini-pill lilac"></span></div><div class="board-progress"><i></i></div></div><span class="floating-chip chip-one">✓</span><span class="floating-chip chip-two">↗</span><span class="floating-dot dot-one"></span><span class="floating-dot dot-two"></span></div>
+        </section>
+        <section class="stats-grid" aria-label="Task statistics">
+          <button class="stat-card" data-stat="all"><span class="stat-icon total">▦</span><span class="stat-name">Total tasks</span><strong id="total-count">0</strong><small>Across all categories</small></button>
+          <button class="stat-card" data-stat="completed"><span class="stat-icon completed">✓</span><span class="stat-name">Completed</span><strong id="completed-count">0</strong><small id="completed-note">0% completion rate</small></button>
+          <button class="stat-card" data-stat="active"><span class="stat-icon active">◷</span><span class="stat-name">In progress</span><strong id="active-count">0</strong><small>Ready for action</small></button>
+          <button class="stat-card" data-stat="overdue"><span class="stat-icon overdue">!</span><span class="stat-name">Overdue</span><strong id="overdue-count">0</strong><small>Needs attention</small></button>
+        </section>
+        <div class="workspace-grid">
+          <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+            <div class="panel-header"><div><h2 id="tasks-heading">My tasks</h2><p id="task-subtitle">A clear view of your commitments.</p></div><button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button></div>
+            <div class="filter-bar">
+              <div class="status-tabs" role="group" aria-label="Task status"><button data-status="all" class="selected" aria-pressed="true">All <span id="tab-all">0</span></button><button data-status="active" aria-pressed="false">Active <span id="tab-active">0</span></button><button data-status="completed" aria-pressed="false">Completed <span id="tab-completed">0</span></button></div>
+              <label class="select-wrap"><span class="sr-only">Sort tasks</span><select id="sort" aria-label="Sort tasks"><option value="due">Due date</option><option value="priority">Priority</option><option value="newest">Newest</option><option value="az">Title A–Z</option></select></label>
+            </div>
+            <div id="filter-summary" class="filter-summary" hidden></div>
+            <div class="task-list" id="task-list" aria-live="polite"></div>
+            <div class="list-footer"><p id="result-count">0 tasks</p><button id="clear-completed" class="text-button" hidden type="button">Clear completed</button></div>
+          </section>
+          <div class="right-column">
+            <section class="panel progress-panel" aria-labelledby="progress-heading">
+              <div class="panel-header"><div><h2 id="progress-heading">Your progress</h2><p>All tasks</p></div><span class="progress-badge">↗</span></div>
+              <div class="progress-display"><div class="donut" id="donut" role="img" aria-label="0 percent complete"><div class="donut-inner"><strong id="progress-percent">0%</strong><small>Complete</small></div></div><div class="progress-legend"><div><span class="legend-dot purple"></span><span>Done</span><strong id="legend-done">0</strong></div><div><span class="legend-dot pending"></span><span>To do</span><strong id="legend-todo">0</strong></div></div></div>
+              <p class="progress-caption" id="progress-caption">Start with your first task.</p>
+            </section>
+            <section class="panel calendar-panel" id="calendar-panel" aria-labelledby="calendar-heading">
+              <div class="panel-header calendar-header"><div><h2 id="calendar-heading">Calendar</h2><p>Select a day to view its tasks.</p></div></div>
+              <div class="calendar-controls"><strong id="calendar-month"></strong><div><button class="icon-button calendar-arrow" id="prev-month" aria-label="Previous month">‹</button><button class="icon-button calendar-arrow" id="next-month" aria-label="Next month">›</button></div></div>
+              <div class="weekdays" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="calendar-grid" id="calendar-grid" aria-label="Days of month"></div>
+              <div class="calendar-footer"><span><i class="calendar-key"></i> Tasks due</span><button class="text-button" id="today-calendar" type="button">Today</button></div>
+            </section>
+          </div>
+        </div>
+        <footer class="footer"><span>TaskFlow · Datheon Full-Stack Development Internship</span><span>Designed & built for personal productivity</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" class="dialog-content">
+      <div class="dialog-header"><div><div class="dialog-icon">✓</div><h2 id="dialog-title">Create a task</h2><p id="dialog-subtitle">Turn an intention into a plan.</p></div><button class="icon-button close-dialog" id="close-dialog" type="button" aria-label="Close dialog">×</button></div>
+      <label for="task-title">Task name <span class="required">*</span></label><input id="task-title" name="title" required maxlength="100" placeholder="e.g. Finish internship assignment" autocomplete="off">
+      <label for="task-description">Description</label><textarea id="task-description" name="description" maxlength="500" rows="3" placeholder="Add a few details..."></textarea>
+      <div class="field-grid"><div><label for="task-category">Category</label><select id="task-category" name="category"><option>Work</option><option>Personal</option><option>Study</option><option>Other</option></select></div><div><label for="task-priority">Priority</label><select id="task-priority" name="priority"><option>Medium</option><option>High</option><option>Low</option></select></div></div>
+      <label for="task-date">Due date</label><input type="date" id="task-date" name="due">
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <div class="dialog-actions"><button type="button" id="cancel-task" class="secondary-button">Cancel</button><button type="submit" class="primary-button" id="save-task">Create task</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-content confirm-content"><div class="dialog-icon danger-icon">!</div><h2 id="confirm-title">Delete task?</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="secondary-button" id="cancel-confirm">Cancel</button><button class="danger-button" id="confirm-delete">Delete</button></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden><span id="toast-icon">✓</span><div><strong id="toast-title"></strong><p id="toast-message"></p></div><button class="toast-close" id="toast-close" aria-label="Dismiss notification">×</button></div>
+  <noscript><div class="noscript">TaskFlow needs JavaScript to manage and save tasks. Please enable JavaScript in your browser.</div></noscript>
+</body>
+</html>
