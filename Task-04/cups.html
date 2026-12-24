@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5eee7">
+<title>Cups | FORM & FIELD</title>
+<meta name="description" content="A refined shopping experience for everyday essentials.">
+<link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
+</head>
+<body data-page="Cups">
+<a class="skip" href="#main">Skip to content</a>
+<div class="announcement">Complimentary shipping on orders of $100 or more <span>✦</span> Discover 120 distinctive designs.</div>
+<header class="header">
+  <a class="brand" href="index.html" aria-label="Form and Field home">form<span>&</span>field<span class="brand-dot">.</span></a>
+  <nav class="main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="index.html#collections">Collections</a><a href="shop.html">Shop all</a><a href="watches.html">Watches</a></nav>
+  <div class="header-actions">
+    <button class="icon-button" id="search-open" aria-label="Search products" title="Search"><span class="search-icon"></span></button>
+    <button class="icon-button favorite-toggle" id="favorites-open" aria-label="Show saved products" aria-pressed="false" title="Saved products">♡<span id="favorites-count" class="mini-count" hidden>0</span></button>
+    <button class="bag-button" id="cart-open"><span class="bag-icon"></span><span class="bag-label">Bag</span><span id="cart-count">0</span></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero" hidden>
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="spark">✳</span> THE SIGNATURE COLLECTION</span>
+    <h1>Objects of<br><em>distinction.</em></h1>
+    <p>Discover 120 statement pieces across six curated collections. Find the design that feels uniquely yours.</p>
+    <a class="primary hero-cta" href="#collections">Explore the collections <span>↗</span></a>
+    <div class="hero-meta"><span>Free shipping $100+</span><i></i><span>Thoughtfully curated</span></div>
+  </div>
+  <div class="hero-visual"><div class="hero-disc"></div><div class="hero-photo photo tile-3" role="img" aria-label="Warm cognac brown structured handbag"></div><div class="hero-note"><span>THE ATELIER COLLECTION</span><strong>The Atelier Bag</strong><button id="hero-product">Discover ↗</button></div><div class="hero-sticker">120<br>DESIGNS <span>✴</span></div></div>
+</section>
+<section id="collections" class="collections" hidden><div class="catalog-title"><div><span class="eyebrow">FIND YOUR STYLE</span><h2>Six collections<span>.</span></h2></div><p>Explore 20 different designs in every collection.</p></div><div id="collection-grid" class="collection-grid"></div></section>
+<section id="shop" class="catalog"><div class="breadcrumb"><a href="index.html">Home</a><span> / </span><a href="index.html#collections">Collections</a><span id="crumb-current"></span></div>
+  <div class="catalog-title"><div><span class="eyebrow">CURATED FOR YOU</span><h1 id="shop-title">Shop the edit<span>.</span></h1></div><p>Find the perfect shape, finish and price.</p></div>
+  <div class="filters">
+    <div id="categories" class="category-list" role="group" aria-label="Filter by category"></div>
+    <div class="controls"><label class="search-box"><span class="search-icon"></span><input id="search" placeholder="Search products" aria-label="Search products" autocomplete="off"><button id="clear-search" aria-label="Clear search" hidden>×</button></label><label class="sort-box"><span>Sort:</span><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A–Z</option></select></label></div>
+  </div>
+  <div class="result-info"><span id="result-count" aria-live="polite"></span><button id="reset" hidden>Clear filters ×</button></div>
+  <div class="product-grid" id="products"></div>
+  <div class="pagination" id="pagination" hidden><button id="prev-page" class="secondary">← Previous</button><span id="page-info"></span><button id="next-page" class="secondary">Next →</button></div>
+  <div id="empty" class="empty" hidden><span>✳</span><h3 id="empty-title">No products found</h3><p id="empty-copy">Try a different search or browse the full collection.</p><button class="primary" id="empty-reset">Browse all products</button></div>
+</section>
+<section id="checkout" hidden class="checkout-page" aria-labelledby="checkout-title"><div class="breadcrumb"><a href="index.html">Home</a><span> / </span><a href="shop.html">Shop</a><span> / Checkout</span></div><div class="checkout-layout"><div class="checkout-panel"><span class="eyebrow">ALMOST YOURS</span><h1 id="checkout-title">Checkout.</h1><p class="demo-note">This is a project demo. No payment is collected and no order is sent. Use fictional details.</p><div id="checkout-empty" class="empty" hidden><h3>Your shopping bag is empty.</h3><a class="primary" href="shop.html">Explore the store ↗</a></div><form id="checkout-form"><label>Full name<input name="name" autocomplete="off" required pattern=".*\S.*" maxlength="80" placeholder="e.g. Alex Smith"></label><label>Email<input name="email" type="email" required maxlength="120" placeholder="alex@example.com"></label><label>Shipping address<input name="address" autocomplete="off" required pattern=".*\S.*" maxlength="180" placeholder="Street, city, country"></label><div class="summary total"><span>Order total</span><strong id="checkout-total"></strong></div><button type="submit" class="primary full">Place demo order ↗</button><button type="button" class="secondary full" id="back-cart">Back to bag</button></form></div><aside class="checkout-panel checkout-summary"><span class="eyebrow">YOUR SELECTION</span><h2>Order summary</h2><div id="checkout-items"></div><div class="summary"><span>Subtotal</span><strong id="checkout-subtotal"></strong></div><div class="summary"><span>Shipping</span><strong id="checkout-shipping"></strong></div><div class="summary total"><span>Total</span><strong id="checkout-final"></strong></div></aside></div></section>
+
+<section class="benefits"><div><span>↗</span><strong>Free shipping</strong><small>On orders of $100 or more</small></div><div><span>◎</span><strong>Considered design</strong><small>Everyday, but never ordinary</small></div><div><span>♡</span><strong>Shop with ease</strong><small>A simple shopping experience</small></div></section>
+</main>
+<footer><a class="brand" href="index.html">form<span>&</span>field<span class="brand-dot">.</span></a><span>Datheon Internship · Task 04 · 120-product demo storefront</span><a href="shop.html">Back to shop ↑</a></footer>
+<div class="overlay" id="overlay" hidden></div>
+<aside id="cart" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="drawer-header"><div><span class="eyebrow">YOUR SELECTION</span><h2 id="cart-title">Shopping bag <span id="drawer-count">(0)</span></h2></div><button class="close" data-close aria-label="Close shopping bag">×</button></div>
+  <section class="shipping"><p id="shipping-message"></p><div class="progress"><i id="shipping-progress"></i></div></section>
+  <div class="cart-list" id="cart-list"></div>
+  <div class="cart-footer" id="cart-footer"><div class="summary"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div class="summary muted"><span>Shipping</span><span id="shipping-cost">$0.00</span></div><div class="summary total"><span>Estimated total</span><strong id="total">$0.00</strong></div><p class="demo-note">Demo store · No real payments or orders.</p><button class="primary full" id="checkout-open">Proceed to checkout <span>↗</span></button><button class="secondary full" data-close>Continue shopping</button></div>
+</aside>
+<section id="quick" class="modal quick" role="dialog" aria-modal="true" aria-labelledby="quick-title" hidden><button class="close modal-close" data-close aria-label="Close product details">×</button><div id="quick-photo" class="photo quick-photo"></div><div class="quick-info"><span class="eyebrow" id="quick-category"></span><h2 id="quick-title"></h2><p class="quick-price" id="quick-price"></p><p id="quick-description"></p><div class="quick-quantity"><span>Quantity</span><div class="quantity"><button id="quick-minus" aria-label="Decrease quantity">−</button><span id="quick-qty">1</span><button id="quick-plus" aria-label="Increase quantity">+</button></div></div><button class="primary full" id="quick-add">Add to bag ↗</button></div></section>
+<section id="success" class="modal success" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden><span class="success-mark">✓</span><h2 id="success-title">Lovely choice!</h2><p>Your demo order has been placed. No real payment was processed.</p><p id="order-ref"></p><button class="primary full" id="continue-shopping">Keep exploring ↗</button></section>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="toast-mark">✓</span><span id="toast-text"></span><button id="toast-bag">View bag ↗</button></div>
+<noscript><p class="empty">Enable JavaScript to use this interactive store.</p></noscript>
+</body></html>
